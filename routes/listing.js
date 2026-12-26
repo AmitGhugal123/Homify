@@ -31,7 +31,7 @@ router.route("/")
 // New Route
 router.get("/new", isLoggedIn, listingController.renderNewForm);
 
-// Show, Update, and Delete routes
+// Show, Update, and Delete routess
 router.route("/:id")
   .get(validateId, wrapAsync(listingController.showListing))
   .put(
