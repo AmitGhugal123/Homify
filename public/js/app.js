@@ -5,9 +5,21 @@
   const darkToggle = document.querySelector("[data-theme-toggle]");
   const backToTop = document.querySelector("[data-back-to-top]");
 
+  document.addEventListener("error", (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || !image.dataset.fallbackSrc) return;
+    image.src = image.dataset.fallbackSrc;
+    delete image.dataset.fallbackSrc;
+  }, true);
+
   function setTheme(theme) {
+    if (theme !== "light" && theme !== "dark") return;
     root.setAttribute("data-theme", theme);
-    localStorage.setItem("homify-theme", theme);
+    try {
+      localStorage.setItem("homify-theme", theme);
+    } catch {
+      // Theme remains active for this page even if persistence is unavailable.
+    }
 
     if (darkToggle) {
       const icon = darkToggle.querySelector("i");
@@ -25,8 +37,13 @@
   }
 
   function initTheme() {
-    const storedTheme = localStorage.getItem("homify-theme");
-    const initialTheme = storedTheme || "light";
+    let storedTheme;
+    try {
+      storedTheme = localStorage.getItem("homify-theme");
+    } catch {
+      storedTheme = null;
+    }
+    const initialTheme = storedTheme === "dark" ? "dark" : "light";
     setTheme(initialTheme);
   }
 
@@ -73,12 +90,27 @@
     const forms = document.querySelectorAll(".needs-validation");
     forms.forEach((form) => {
       form.addEventListener("submit", (event) => {
+        const minPrice = form.querySelector("[data-price-min]");
+        const maxPrice = form.querySelector("[data-price-max]");
+        if (minPrice && maxPrice) {
+          const invalidRange = minPrice.value !== "" && maxPrice.value !== ""
+            && Number(minPrice.value) > Number(maxPrice.value);
+          maxPrice.setCustomValidity(invalidRange ? "Maximum price must be greater than or equal to minimum price." : "");
+        }
         if (!form.checkValidity()) {
           event.preventDefault();
           event.stopPropagation();
+          form.classList.add("was-validated");
+          return;
         }
 
         form.classList.add("was-validated");
+        const submitButton = form.querySelector('button[type="submit"]');
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.setAttribute("aria-busy", "true");
+          submitButton.textContent = form.dataset.loadingText || "Please wait...";
+        }
       });
     });
   }
@@ -107,6 +139,8 @@
 
         const reveal = input.type === "password";
         input.type = reveal ? "text" : "password";
+        button.setAttribute("aria-pressed", String(reveal));
+        button.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
 
         const icon = button.querySelector("i");
         if (icon) {
@@ -122,31 +156,37 @@
 
     const minInput = form.querySelector("[data-price-min]");
     const maxInput = form.querySelector("[data-price-max]");
-    const clearButton = form.querySelector("[data-clear-filters]");
-
-    const syncRangeOrder = () => {
+    const syncRangeConstraints = () => {
       if (!minInput || !maxInput) return;
-
-      if (Number(minInput.value) > Number(maxInput.value)) {
-        const currentMin = minInput.value;
-        minInput.value = maxInput.value;
-        maxInput.value = currentMin;
+      minInput.setCustomValidity("");
+      maxInput.setCustomValidity("");
+      if (minInput.value !== "" && maxInput.value !== "" && Number(minInput.value) > Number(maxInput.value)) {
+        maxInput.setCustomValidity("Maximum price must be greater than or equal to minimum price.");
       }
     };
-
+    syncRangeConstraints();
     [minInput, maxInput].forEach((input) => {
-      if (input) {
-        input.addEventListener("change", syncRangeOrder);
-      }
+      if (input) input.addEventListener("input", syncRangeConstraints);
     });
+  }
 
-    if (clearButton) {
-      clearButton.addEventListener("click", () => {
-        form.reset();
-        if (minInput) minInput.value = "";
-        if (maxInput) maxInput.value = "";
+  function initDestructiveActionConfirmation() {
+    document.querySelectorAll("form").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        const submitter = event.submitter;
+        const confirmationMessage = submitter?.dataset.confirm || form.dataset.confirm;
+        if (!confirmationMessage) return;
+        if (!window.confirm(confirmationMessage)) {
+          event.preventDefault();
+          return;
+        }
+        if (submitter) {
+          submitter.disabled = true;
+          submitter.setAttribute("aria-busy", "true");
+          submitter.textContent = "Working...";
+        }
       });
-    }
+    });
   }
 
   function initBackToTop() {
@@ -165,6 +205,7 @@
     initPasswordToggles();
     initListingFilters();
     initBackToTop();
+    initDestructiveActionConfirmation();
 
     if (darkToggle) {
       darkToggle.addEventListener("click", () => {

@@ -6,7 +6,7 @@
   <div class="container">
     <div class="detail-hero-grid">
       <div class="detail-image-wrap fade-up">
-        <img src="<%= listing.image && listing.image.url ? listing.image.url : 'https://via.placeholder.com/1200x800?text=No+Image' %>" alt="<%= listing.title %>" loading="lazy" onerror="this.onerror=null; this.src='https://via.placeholder.com/1200x800?text=Image+Unavailable';">
+        <img src="<%= listing.image && listing.image.url ? getOptimizedImageUrl(listing.image.url, 1600) : 'https://via.placeholder.com/1200x800?text=No+Image' %>" alt="<%= listing.title || 'Property listing' %>" loading="eager" fetchpriority="high" data-fallback-src="https://via.placeholder.com/1200x800?text=Image+Unavailable">
       </div>
 
       <aside class="detail-sidebar">
@@ -15,13 +15,13 @@
             <i class="fa-solid fa-house"></i>
             Property overview
           </div>
-          <h1 class="section-title mb-2" style="font-size: clamp(2.2rem, 4vw, 3.4rem);"><%= listing.title %></h1>
+          <h1 class="section-title detail-title mb-2"><%= listing.title %></h1>
           <div class="detail-meta-grid mb-3">
-            <span><i class="fa-solid fa-location-dot me-2 text-danger"></i><%= listing.location %>, <%= listing.country %></span>
-            <span><i class="fa-solid fa-bed me-2"></i>Stay details</span>
+            <span><i class="fa-solid fa-location-dot me-2 text-danger"></i><%= listing.location || 'Location unavailable' %>, <%= listing.country || 'Country unavailable' %></span>
+            <span><i class="fa-solid fa-comment me-2"></i><%= ratingCount ? `${averageRating.toFixed(1)} / 5 · ${ratingCount} rating${ratingCount !== 1 ? "s" : ""}` : "No ratings yet" %></span>
           </div>
-          <div class="price-tag mb-4" style="font-size: 2.4rem;">
-            <span class="currency">&#8377;</span><%= listing.price.toLocaleString("en-IN") %>
+          <div class="price-tag detail-price mb-4">
+            <span class="currency">&#8377;</span><%= Number.isFinite(Number(listing.price)) ? Number(listing.price).toLocaleString("en-IN") : 'Price unavailable' %>
             <span class="text-soft fs-6 fw-normal">/ night</span>
           </div>
 
@@ -29,17 +29,17 @@
             <span class="detail-avatar"><i class="fa-solid fa-user"></i></span>
             <div>
               <div class="text-soft small">Hosted by</div>
-              <div class="fw-bold"><%= listing.owner.username %></div>
-              <div class="text-soft small">Verified host profile</div>
+              <div class="fw-bold"><%= listing.owner ? listing.owner.username : "Host unavailable" %></div>
             </div>
           </div>
 
           <div class="d-grid gap-2">
             <a href="/listings" class="btn btn-outline-secondary">Back to listings</a>
-            <% if (currUser && currUser._id.equals(listing.owner._id)) { %>
+            <% if (currUser && listing.owner && String(currUser._id) === String(listing.owner._id)) { %>
               <a href="/listings/<%= listing._id %>/edit" class="btn btn-primary">Edit listing</a>
-              <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="m-0">
-                <button type="submit" class="btn btn-outline-secondary w-100" onclick="return confirm('Delete this listing?');">Delete listing</button>
+              <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="m-0" data-confirm="Delete this listing?">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn btn-outline-secondary w-100">Delete listing</button>
               </form>
             <% } %>
           </div>
@@ -55,7 +55,7 @@
       <div class="d-grid gap-4">
         <article class="detail-card fade-up">
           <h2 class="h3 mb-3">About this stay</h2>
-          <p class="supporting-copy mb-0"><%= listing.description %></p>
+          <p class="supporting-copy mb-0"><%= listing.description || "No description available." %></p>
         </article>
 
         <article class="detail-card fade-up">
@@ -63,19 +63,19 @@
           <div class="detail-facts">
             <div class="fact-tile">
               <div class="text-soft small mb-1">Location</div>
-              <div class="fw-bold"><%= listing.location %></div>
+              <div class="fw-bold"><%= listing.location || 'Location unavailable' %></div>
             </div>
             <div class="fact-tile">
               <div class="text-soft small mb-1">Country</div>
-              <div class="fw-bold"><%= listing.country %></div>
+              <div class="fw-bold"><%= listing.country || 'Country unavailable' %></div>
             </div>
             <div class="fact-tile">
               <div class="text-soft small mb-1">Price</div>
-              <div class="fw-bold">&#8377;<%= listing.price.toLocaleString("en-IN") %> / night</div>
+              <div class="fw-bold">&#8377;<%= Number.isFinite(Number(listing.price)) ? Number(listing.price).toLocaleString("en-IN") : 'Price unavailable' %> / night</div>
             </div>
             <div class="fact-tile">
               <div class="text-soft small mb-1">Hosting</div>
-              <div class="fw-bold">Managed by <%= listing.owner.username %></div>
+              <div class="fw-bold"><%= listing.owner ? `Hosted by ${listing.owner.username}` : "Host unavailable" %></div>
             </div>
           </div>
         </article>
@@ -90,8 +90,9 @@
             <div class="panel-card mb-4">
               <h3 class="h5 mb-3">Leave a review</h3>
               <form action="/listings/<%= listing._id %>/reviews" method="POST" class="needs-validation d-grid gap-3" novalidate>
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                 <div>
-                  <label class="form-label" for="comment">Your rating</label>
+                  <legend class="form-label">Your rating</legend>
                   <fieldset class="starability-heartbeat">
                     <input type="radio" id="rate1" name="review[rating]" value="1" required>
                     <label for="rate1" title="Terrible">1 star</label>
@@ -107,7 +108,7 @@
                 </div>
                 <div>
                   <label for="comment" class="form-label">Your review</label>
-                  <textarea name="review[comment]" id="comment" rows="4" class="form-control" placeholder="Share what the stay felt like, what worked well, and what future guests should know." required></textarea>
+                  <textarea name="review[comment]" id="comment" rows="4" class="form-control" maxlength="2000" placeholder="Share what the stay felt like, what worked well, and what future guests should know." required></textarea>
                   <div class="invalid-feedback">Please add a review comment.</div>
                 </div>
                 <button type="submit" class="btn btn-primary">Submit review</button>
@@ -127,18 +128,19 @@
                 <article class="review-card">
                   <div class="review-header mb-2">
                     <div>
-                      <div class="fw-bold">@<%= review.author.username %></div>
+                      <div class="fw-bold"><%= review.author ? `@${review.author.username}` : "Former member" %></div>
                       <div class="text-soft small"><%= new Date(review.createdAt).toLocaleDateString('en-IN') %></div>
                     </div>
-                    <% if (currUser && currUser._id.equals(review.author._id)) { %>
-                      <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                    <% if (currUser && review.author && String(currUser._id) === String(review.author._id)) { %>
+                      <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" data-confirm="Remove this review?">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                         <button class="btn btn-sm btn-outline-secondary" type="submit">Remove</button>
                       </form>
                     <% } %>
                   </div>
                   <div class="review-stars mb-2">
                     <% for (let i = 1; i <= 5; i++) { %>
-                      <i class="fa-solid fa-star" style="opacity: <%= i <= review.rating ? 1 : 0.25 %>;"></i>
+                      <i class="fa-solid fa-star <%= i <= Number(review.rating || 0) ? 'is-rated' : 'is-unrated' %>"></i>
                     <% } %>
                     <span class="ms-2 text-soft"><%= review.rating %>/5</span>
                   </div>
@@ -152,8 +154,8 @@
 
       <aside class="d-grid gap-3">
         <div class="detail-card fade-up">
-          <h3 class="h5 mb-3">Why this page works better</h3>
-          <p class="text-soft mb-0">The core decision info now sits together: image, location, price, host, description, and reviews. That makes the page easier to scan and trust.</p>
+          <h3 class="h5 mb-3">Share your experience</h3>
+          <p class="text-soft mb-0">If you have stayed here, leave a rating and a review to help other visitors learn about the property.</p>
         </div>
       </aside>
     </div>

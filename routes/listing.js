@@ -1,30 +1,45 @@
 const express = require("express");
 const router = express.Router();
-const mongoose = require("mongoose");
-const Listing = require("../models/listing.js");
 const wrapAsync = require("../utils/wrapAsync.js");
-const { isLoggedIn, isOwner, validateListing } = require("../middleware.js");
+const {
+  isLoggedIn,
+  isOwner,
+  validateListing,
+  validateListingImage,
+  validateObjectId,
+  validateCsrf,
+} = require("../middleware.js");
 const listingController = require("../controllers/listing.js");
-const multer  = require("multer");
-const { storage } = require("../utils/cloudConfig");
-const upload = multer({ storage });
+const multer = require("multer");
 const ExpressError = require("../utils/ExpressError");
-
-// Middleware to validate MongoDB ObjectId
-const validateId = (req, res, next) => {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-        throw new ExpressError(400, "Invalid Listing ID");
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+    fieldSize: 32 * 1024,
+    fieldNameSize: 100,
+    fields: 10,
+    files: 1,
+    parts: 11,
+  },
+  fileFilter: (req, file, callback) => {
+    if (!["image/jpeg", "image/png"].includes(file.mimetype)) {
+      return callback(new ExpressError(400, "Only JPEG and PNG images are accepted"));
     }
-    next();
-};
+    callback(null, true);
+  },
+});
+const validateListingId = validateObjectId("id", "listing ID");
 
 // Index + Create route
 router.route("/")
   .get(wrapAsync(listingController.index))
   .post(
     isLoggedIn,
-    validateListing,
     upload.single("image"),
+    validateCsrf,
+    validateListing,
+    validateListingImage,
     wrapAsync(listingController.createListing)
   );
 
@@ -33,17 +48,19 @@ router.get("/new", isLoggedIn, listingController.renderNewForm);
 
 // Show, Update, and Delete routess
 router.route("/:id")
-  .get(validateId, wrapAsync(listingController.showListing))
+  .get(validateListingId, wrapAsync(listingController.showListing))
   .put(
-    validateId,
+    validateListingId,
     isLoggedIn,
     isOwner,
-    validateListing,
     upload.single("image"),
+    validateCsrf,
+    validateListing,
+    validateListingImage,
     wrapAsync(listingController.updateListing)
   )
   .delete(
-    validateId,
+    validateListingId,
     isLoggedIn,
     isOwner,
     wrapAsync(listingController.deleteListing)
@@ -52,7 +69,7 @@ router.route("/:id")
 // Edit Route
 router.get(
   "/:id/edit",
-  validateId,
+  validateListingId,
   isLoggedIn,
   isOwner,
   wrapAsync(listingController.editListing)

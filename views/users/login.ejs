@@ -8,35 +8,26 @@
       <aside class="auth-side fade-up">
         <div class="section-kicker bg-white text-dark">Welcome back</div>
         <h1 class="section-title text-white mb-3">Sign in to manage listings and saved stays.</h1>
-        <p class="text-white-50 mb-4">The auth flow should feel simple and trustworthy too, so this page now mirrors the calmer design direction of the rest of the product.</p>
-        <div class="d-grid gap-3">
-          <div class="hero-stat">
-            <div class="fw-bold">Faster return flow</div>
-            <div class="small text-white-50">Log in and get straight back to your listings.</div>
-          </div>
-          <div class="hero-stat">
-            <div class="fw-bold">Clearer actions</div>
-            <div class="small text-white-50">Less decorative clutter around the form.</div>
-          </div>
-        </div>
+        <p class="text-white-50 mb-0">Sign in to manage your listings, reviews, and saved properties.</p>
       </aside>
 
       <article class="auth-card shell-card fade-up">
         <h2 class="h3 mb-2">Log in</h2>
         <p class="text-soft mb-4">Access your account to manage stays, reviews, and hosting.</p>
 
-        <form action="/login" method="POST" class="needs-validation" novalidate>
+        <form action="/login" method="POST" class="needs-validation" data-loading-text="Signing in..." novalidate>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <div>
             <label for="email" class="form-label">Email</label>
-            <input name="email" id="email" type="email" class="form-control" placeholder="you@example.com" required>
+            <input name="email" id="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
             <div class="invalid-feedback">Please enter a valid email.</div>
           </div>
 
           <div>
             <label for="password" class="form-label">Password</label>
             <div class="input-group">
-              <input name="password" id="password" type="password" class="form-control" placeholder="Enter your password" minlength="6" required>
-              <button type="button" class="btn btn-outline-secondary" data-password-toggle="password" aria-label="Toggle password visibility">
+              <input name="password" id="password" type="password" class="form-control" placeholder="Enter your password" minlength="6" autocomplete="current-password" required>
+              <button type="button" class="btn btn-outline-secondary" data-password-toggle="password" aria-label="Show password" aria-pressed="false">
                 <i class="fa-solid fa-eye"></i>
               </button>
             </div>

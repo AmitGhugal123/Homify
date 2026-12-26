@@ -6,18 +6,24 @@ const listingSchema = new Schema({
     title: {
         type: String,
         required: true,
+        trim: true,
+        maxlength: 120,
     },
 
-    description: String,
+    description: {
+        type: String,
+        trim: true,
+        maxlength: 5000,
+    },
 
     image: {
         url: String,
         filename: String
     },
 
-    price: Number,
-    location: String,
-    country: String,
+    price: { type: Number, min: 0, max: 100000000 },
+    location: { type: String, trim: true, maxlength: 120 },
+    country: { type: String, trim: true, maxlength: 120 },
 
     reviews: [
         {
@@ -27,7 +33,8 @@ const listingSchema = new Schema({
     ],
     owner: {
         type: Schema.Types.ObjectId,
-        ref: "User"
+        ref: "User",
+        required: true,
     },
 });
 
@@ -37,7 +44,7 @@ listingSchema.post("findOneAndDelete", async (listing) => {
     }
 });
 
-
+listingSchema.index({ price: 1 });
 
 const Listing = mongoose.model("Listing", listingSchema);
 module.exports = Listing;

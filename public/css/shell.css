@@ -185,6 +185,11 @@ html[data-theme="dark"] .site-navbar.is-scrolled {
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
+
+.site-search:focus-within {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--color-brand) 16%, transparent);
+}
 .site-search input { padding: 0.45rem 0.5rem; }
 .site-search i { color: var(--color-text-muted); }
 .site-search button { flex: 0 0 auto; }
@@ -213,6 +218,11 @@ html[data-theme="dark"] .site-navbar.is-scrolled {
   place-items: center;
   color: var(--btn-primary-color);
   background: linear-gradient(135deg, var(--color-brand), var(--color-brand-deep));
+}
+
+.site-search button:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 2px;
 }
 
 .nav-wishlist-badge {
@@ -275,7 +285,7 @@ html[data-theme="dark"] .site-navbar.is-scrolled {
 /* Replace Bootstrap's text-white-50 inside footer with a readable muted token */
 .site-footer .text-white-50,
 .site-footer .text-white-75 {
-  color: var(--color-text-muted) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
 }
  
 .footer-panel {
@@ -289,14 +299,14 @@ html[data-theme="dark"] .site-navbar.is-scrolled {
   display: grid;
   place-items: center;
   border-radius: 20px;
-  color: var(--color-brand-deep); /* dark icon color on light footer */
+  color: var(--btn-primary-color);
   background: linear-gradient(135deg, color-mix(in srgb, var(--color-surface) 18%, transparent), color-mix(in srgb, var(--color-amber) 28%, transparent 72%));
 }
 html[data-theme="dark"] .footer-brand-mark { color: var(--btn-primary-color); }
  
 /* Titles and headings in footer */
 .footer-title {
-  color: var(--color-brand-deep);
+  color: var(--btn-primary-color);
 }
 
 /* Footer socials */
@@ -318,10 +328,10 @@ html[data-theme="dark"] .footer-brand-mark { color: var(--btn-primary-color); }
   background: color-mix(in srgb, var(--color-surface) 8%, transparent);
 }
 .footer-metric .fw-bold { color: var(--color-text); }
-.footer-metric .text-white-50 { color: var(--color-text-muted) !important; }
+.footer-metric .text-white-50 { color: rgba(255, 255, 255, 0.78) !important; }
  
 /* Make Bootstrap's text-muted inside footer use theme token */
-.site-footer .text-muted { color: var(--color-text-muted) !important; }
+.site-footer .text-muted { color: rgba(255, 255, 255, 0.78) !important; }
 /* Back to top button should use accent color */
 .back-to-top {
   background: linear-gradient(135deg, var(--color-coral), color-mix(in srgb, var(--color-amber) 40%, transparent 60%));
@@ -386,7 +396,7 @@ html[data-theme="dark"] .footer-brand-mark { color: var(--btn-primary-color); }
   min-height: 88px;
 }
 
-.footer-metric .fw-bold { color: var(--color-text); font-weight: 800; }
+.footer-metric .fw-bold { color: var(--btn-primary-color); font-weight: 800; }
 .footer-metric .text-white-50 { color: var(--color-text-muted) !important; }
 
 /* Back to top button: fixed above all content and decorative elements */
@@ -422,7 +432,7 @@ html[data-theme="dark"] .footer-brand-mark { color: var(--btn-primary-color); }
   .back-to-top { right: 16px; bottom: 16px; width: 50px; height: 50px; }
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1199px) {
   .site-navbar {
     height: auto;
   }

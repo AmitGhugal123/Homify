@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg site-navbar" data-navbar>
+<nav class="navbar navbar-expand-xl site-navbar" data-navbar>
   <div class="container site-container">
     <a class="navbar-brand d-flex align-items-center gap-3" href="/">
       <span class="navbar-brand-mark">
@@ -6,7 +6,7 @@
       </span>
       <span class="navbar-brand-copy">
         <span class="navbar-brand-title">Homify</span>
-        <span class="navbar-brand-subtitle">Thoughtful stays, clearer browsing</span>
+        <span class="navbar-brand-subtitle">Find, review, and save properties</span>
       </span>
     </a>
 
@@ -17,7 +17,7 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <form class="site-search ms-lg-4 me-lg-auto" action="/listings" method="GET" role="search">
         <i class="fa-solid fa-magnifying-glass text-soft"></i>
-        <input type="text" name="search" placeholder="Search by city, country, or vibe" value="<%= typeof search !== 'undefined' ? search : '' %>">
+        <input type="search" name="search" maxlength="100" placeholder="Search by location or property" value="<%= typeof search !== 'undefined' ? search : '' %>" aria-label="Search listings">
         <button type="submit" aria-label="Search listings">
           <i class="fa-solid fa-arrow-right"></i>
         </button>
@@ -44,19 +44,19 @@
             </a>
           <% } %>
         <% } %>
-        <a class="nav-link position-relative" href="/wishlist" title="View wishlist">
+        <a class="nav-link position-relative" href="/wishlist" aria-label="Wishlist">
           <i class="fa-solid fa-heart"></i>
           <span>Wishlist</span>
           <span class="badge bg-danger nav-wishlist-badge ms-1 d-none" id="wishlistBadge">
-            <span id="wishlistCount">0</span>
+            <span id="wishlistCount" aria-live="polite">0</span>
           </span>
         </a>
         <% if (currUser) { %>
           <div class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <button class="nav-link dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
               <i class="fa-solid fa-user-circle"></i>
               <span><%= currUser.username %></span>
-            </a>
+            </button>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
               <li><a class="dropdown-item" href="/listings"><i class="fa-solid fa-list me-2"></i>All listings</a></li>
               <li><a class="dropdown-item" href="/wishlist"><i class="fa-solid fa-heart me-2"></i>Saved stays</a></li>
@@ -65,7 +65,12 @@
                 <li><a class="dropdown-item" href="/admin"><i class="fa-solid fa-shield-halved me-2"></i>Admin dashboard</a></li>
               <% } %>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="/logout"><i class="fa-solid fa-right-from-bracket me-2"></i>Log out</a></li>
+              <li>
+                <form action="/logout" method="POST">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="dropdown-item" type="submit"><i class="fa-solid fa-right-from-bracket me-2"></i>Log out</button>
+                </form>
+              </li>
             </ul>
           </div>
         <% } %>

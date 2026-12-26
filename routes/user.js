@@ -4,7 +4,7 @@ const passport = require("passport");
 const rateLimit = require("express-rate-limit");
 const User = require("../models/user.js");
 const wrapAsync = require("../utils/wrapAsync.js");
-const { saveRedirectUrl, isAdmin } = require("../middleware.js");
+const { saveRedirectUrl, isAdmin, isLoggedIn } = require("../middleware.js");
 const userController = require("../controllers/user.js")
 
 // Auth Limiter - 5 attempts per 15 minutes
@@ -33,7 +33,7 @@ router.route("/login")
     userController.login);
 
 // LOGOUT Route
-router.get("/logout", userController.logout);
+router.post("/logout", isLoggedIn, userController.logout);
 
 // Admin dashboard
 router.get("/admin", isAdmin, wrapAsync(userController.renderAdminDashboard));

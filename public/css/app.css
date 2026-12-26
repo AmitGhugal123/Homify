@@ -235,6 +235,31 @@ html:not([data-theme="dark"]) .page-hero-panel .hero-subtitle-light {
   color: var(--text);
 }
 
+.form-control::placeholder,
+.form-select::placeholder {
+  color: var(--input-placeholder);
+  opacity: 1;
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.nav-utility-trigger:focus-visible,
+.wishlist-btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-brand) 60%, white);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.75;
+  transform: none;
+}
+
 .input-group-text {
   background: var(--surface-muted);
 }
@@ -253,6 +278,10 @@ html:not([data-theme="dark"]) .page-hero-panel .hero-subtitle-light {
 .alert-danger {
   background: color-mix(in srgb, var(--color-coral) 12%, transparent);
   color: var(--color-coral);
+}
+
+html[data-theme="dark"] .alert-success {
+  color: var(--color-mint);
 }
 
 .badge {
@@ -310,6 +339,10 @@ html:not([data-theme="dark"]) .page-hero-panel .hero-subtitle-light {
   box-shadow: var(--shadow-md);
 }
 
+.page-hero-panel .text-white-50 {
+  color: rgba(255, 255, 255, 0.84) !important;
+}
+
 .page-hero-panel::after {
   content: "";
   position: absolute;
@@ -364,6 +397,24 @@ html:not([data-theme="dark"]) .page-hero-panel .hero-subtitle-light {
   transform: translateY(0);
 }
 
+html[data-theme="dark"] .table {
+  --bs-table-color: var(--text);
+  --bs-table-bg: var(--surface);
+  --bs-table-border-color: var(--border);
+  --bs-table-striped-color: var(--text);
+  --bs-table-striped-bg: var(--surface-muted);
+  --bs-table-hover-color: var(--text);
+  --bs-table-hover-bg: var(--surface-muted);
+}
+
+html[data-theme="dark"] .text-muted {
+  color: var(--text-soft) !important;
+}
+
+html[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
 @media (max-width: 991px) {
   .site-main {
     padding-bottom: 3rem;
@@ -393,5 +444,22 @@ html:not([data-theme="dark"]) .page-hero-panel .hero-subtitle-light {
 
   .metric-value {
     font-size: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-up,
+  .fade-up.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }

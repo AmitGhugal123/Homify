@@ -13,7 +13,7 @@
         Find your next stay
       </div>
       <h1 class="section-title text-white mb-2">Find a place that feels right.</h1>
-      <p class="hero-subtitle-light mb-3">Discover stays by location, price, amenities, and what matters to you.</p>
+      <p class="hero-subtitle-light mb-3">Search property listings by location and discover a place for your next trip.</p>
 
       <form action="/listings" method="GET" class="d-flex gap-2" role="search">
         <input type="text" name="search" class="form-control hero-search-input" placeholder="Where are you looking? City, area or keyword">
@@ -39,22 +39,22 @@
         <% for (let listing of featuredListings) { %>
           <article class="listing-card">
             <div class="listing-media">
-              <img src="<%= listing.image && listing.image.url ? listing.image.url : 'https://via.placeholder.com/800x600?text=No+Image' %>" alt="<%= listing.title %>" loading="lazy" onerror="this.onerror=null; this.src='https://via.placeholder.com/800x600?text=Image+Unavailable';">
-              <button class="wishlist-btn" data-listing-id="<%= listing._id %>" aria-label="Toggle wishlist"><i class="fa-regular fa-heart"></i></button>
+              <img src="<%= listing.image && listing.image.url ? getOptimizedImageUrl(listing.image.url, 800) : 'https://via.placeholder.com/800x600?text=No+Image' %>" alt="<%= listing.title || 'Property listing' %>" loading="lazy" data-fallback-src="https://via.placeholder.com/800x600?text=Image+Unavailable">
+              <button class="wishlist-btn" type="button" data-listing-id="<%= listing._id %>" aria-label="Add to wishlist" aria-pressed="false"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
               <div class="listing-badge"><i class="fa-solid fa-location-dot"></i><span><%= listing.location %></span></div>
             </div>
             <div class="listing-card-body">
               <div class="listing-topline mb-2">
                 <a href="/listings/<%= listing._id %>"><h3 class="h5 mb-0"><%= listing.title %></h3></a>
-                <span class="price-tag"><span class="currency">&#8377;</span><%= listing.price ? listing.price.toLocaleString('en-IN') : '-' %></span>
+                <span class="price-tag"><span class="currency">&#8377;</span><%= Number.isFinite(Number(listing.price)) ? Number(listing.price).toLocaleString('en-IN') : 'Price unavailable' %></span>
               </div>
               <div class="listing-meta-row mb-3">
                 <span><i class="fa-solid fa-earth-asia me-1"></i><%= listing.country || '' %></span>
                 <span><i class="fa-solid fa-receipt me-1"></i>Per night</span>
               </div>
-              <p class="listing-description mb-3"><%= listing.description ? (listing.description.length > 110 ? `${listing.description.substring(0,110)}...` : listing.description) : '' %></p>
+              <p class="listing-description mb-3"><%= listing.description ? (listing.description.length > 110 ? `${listing.description.substring(0,110)}...` : listing.description) : 'No description available.' %></p>
               <div class="listing-footer-row">
-                <span class="text-soft"><i class="fa-solid fa-circle-check me-1 text-success"></i>Trusted host flow</span>
+                <span class="text-soft"><i class="fa-solid fa-location-dot me-1"></i><%= listing.country || 'Location details unavailable' %></span>
                 <a href="/listings/<%= listing._id %>" class="btn btn-outline-primary btn-sm">View stay</a>
               </div>
             </div>
@@ -64,7 +64,7 @@
     <% } else { %>
       <div class="shell-card empty-state fade-up">
         <div class="empty-state-icon"><i class="fa-solid fa-house-chimney"></i></div>
-        <h3 class="h4">Stays are coming together</h3>
+        <h3 class="h4">No listings are available yet</h3>
         <p class="text-soft mb-4">No featured stays are available right now. Browse all listings to discover what's available.</p>
         <a href="/listings" class="btn btn-primary">Explore listings</a>
       </div>
@@ -75,7 +75,7 @@
 <section class="page-section">
   <div class="container">
     <h2 class="h5 mb-3">Explore by location</h2>
-    <p class="text-soft mb-3">Start with a place you already have in mind.</p>
+    <p class="text-soft mb-3">Search listings by a location you have in mind.</p>
     <div class="d-flex flex-wrap gap-2 mb-3">
       <% if (locations && locations.length) { %>
         <% for (let loc of locations) { %>
@@ -90,19 +90,19 @@
 
 <section class="page-section">
   <div class="container">
-    <h2 class="h5 mb-3">How HomiFy works</h2>
+    <h2 class="h5 mb-3">How Homify works</h2>
     <div class="row">
       <div class="col-sm-6 col-lg-3 mb-3">
         <div class="shell-card p-3"> <div class="fw-bold">01 — Discover</div><div class="text-soft">Explore stays by location and preferences.</div></div>
       </div>
       <div class="col-sm-6 col-lg-3 mb-3">
-        <div class="shell-card p-3"> <div class="fw-bold">02 — Compare</div><div class="text-soft">Review price, amenities, and location in one place.</div></div>
+        <div class="shell-card p-3"> <div class="fw-bold">02 — Compare</div><div class="text-soft">Review listing details, prices, and locations.</div></div>
       </div>
       <div class="col-sm-6 col-lg-3 mb-3">
         <div class="shell-card p-3"> <div class="fw-bold">03 — Save</div><div class="text-soft">Save interesting places to your wishlist.</div></div>
       </div>
       <div class="col-sm-6 col-lg-3 mb-3">
-        <div class="shell-card p-3"> <div class="fw-bold">04 — Choose</div><div class="text-soft">Open the listing details and continue the next steps.</div></div>
+        <div class="shell-card p-3"> <div class="fw-bold">04 — Learn more</div><div class="text-soft">Open a listing to read its description and reviews.</div></div>
       </div>
     </div>
   </div>
@@ -110,11 +110,11 @@
 
 <section class="page-section">
   <div class="container">
-    <h2 class="h5 mb-3">Why HomiFy</h2>
+    <h2 class="h5 mb-3">Explore Homify</h2>
     <div class="row">
-      <div class="col-md-4 mb-3"><div class="p-3"><div class="fw-bold">Clearer discovery</div><div class="text-soft">Find relevant stays without unnecessary clutter.</div></div></div>
-      <div class="col-md-4 mb-3"><div class="p-3"><div class="fw-bold">Better comparison</div><div class="text-soft">See the details that matter to compare stays quickly.</div></div></div>
-      <div class="col-md-4 mb-3"><div class="p-3"><div class="fw-bold">Save what interests you</div><div class="text-soft">Keep a shortlist using the wishlist feature.</div></div></div>
+      <div class="col-md-4 mb-3"><div class="p-3"><div class="fw-bold">Browse listings</div><div class="text-soft">Explore property details, photos, and reviews.</div></div></div>
+      <div class="col-md-4 mb-3"><div class="p-3"><div class="fw-bold">Save favorites</div><div class="text-soft">Keep properties you want to revisit in your wishlist.</div></div></div>
+      <div class="col-md-4 mb-3"><div class="p-3"><div class="fw-bold">Share a review</div><div class="text-soft">Leave a rating and comment on a listing.</div></div></div>
     </div>
   </div>
 </section>
@@ -124,35 +124,21 @@
   <div class="container">
     <div class="row">
       <div class="col-lg-8">
-        <h2 id="why-built-heading" class="section-title">Why I built HomiFy</h2>
-        <p class="text-soft">Finding a place to stay can quickly become overwhelming when listings, prices, locations, and amenities are scattered across multiple places. I built HomiFy as an independent full-stack project to explore a simpler way for students and travelers to discover, compare, and save stays.</p>
+        <h2 id="why-built-heading" class="section-title">Why I built Homify</h2>
+        <p class="text-soft">Homify is an independent property-listing project for browsing stays, reading reviews, and saving places to a wishlist.</p>
       </div>
       <div class="col-lg-4">
-        <div class="card" style="background: color-mix(in srgb, var(--color-surface) 92%, transparent); border: 1px solid var(--border);">
+        <div class="card author-card">
           <div class="card-body">
             <h3 class="h6 mb-2">Built by</h3>
             <div class="fw-bold">Amit Ghugal</div>
-            <p class="mb-2 text-soft">Independent Full-Stack Project — Student Accommodation Platform</p>
+            <p class="mb-2 text-soft">Independent property-listing project</p>
             <div class="d-flex gap-2">
               <a class="btn btn-outline-secondary btn-sm" href="https://github.com/AmitGhugal123/Homify" target="_blank" rel="noopener">View source</a>
-              <!-- LinkedIn not provided; keep link placeholder until provided -->
-              <a class="btn btn-outline-secondary btn-sm" href="https://www.linkedin.com/in/amitghugal/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Amit Ghugal">LinkedIn</a>
             </div>
           </div>
         </div>
 
-        <div class="mt-3 card" style="background: color-mix(in srgb, var(--color-surface) 92%, transparent); border: 1px solid var(--border);">
-          <div class="card-body">
-            <h3 class="h6 mb-2">Built with</h3>
-            <ul class="list-unstyled text-soft mb-0">
-              <li><strong>Frontend</strong> — Server-side rendered EJS, Bootstrap, FontAwesome</li>
-              <li><strong>Backend</strong> — Node.js &amp; Express</li>
-              <li><strong>Database</strong> — MongoDB via Mongoose</li>
-              <li><strong>Auth</strong> — Passport (local)</li>
-              <li><strong>Storage</strong> — Cloudinary (image uploads)</li>
-            </ul>
-          </div>
-        </div>
       </div>
     </div>
   </div>

@@ -1,300 +1,220 @@
-<div align="center">
-
 # Homify
 
-### A modern full-stack property listing platform for discovering, managing, and reviewing short-term stays.
+**Discover, manage, and review property listings.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Homify-2563eb?style=for-the-badge)](https://homify-mtkz.onrender.com/)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-111827?style=for-the-badge&logo=github)](https://github.com/AmitGhugal123/Homify)
-
-**Live Project:** [https://homify-mtkz.onrender.com/](https://homify-mtkz.onrender.com/)
-
-</div>
-
----
-
-<div align="center">
-
-![Node.js](https://img.shields.io/badge/Node.js-22.x-339933?logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-5.x-000000?logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
-![EJS](https://img.shields.io/badge/EJS-Templates-B4CA65)
-![Cloudinary](https://img.shields.io/badge/Cloudinary-Image%20Uploads-3448C5?logo=cloudinary&logoColor=white)
-![License](https://img.shields.io/badge/License-ISC-blue.svg)
-
-</div>
-
----
+[![Node.js 22](https://img.shields.io/badge/Node.js-22.x-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express 5](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![EJS](https://img.shields.io/badge/Views-EJS-B4CA65)](https://ejs.co/)
+[![Bootstrap 5](https://img.shields.io/badge/UI-Bootstrap_5-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/license/isc-license-txt/)
 
 ## Overview
 
-**Homify** is a full-stack rental property web application inspired by modern stay-booking platforms. Users can browse listings, create and manage properties, upload images, leave reviews, and save favorite stays to a wishlist.
+Homify is a server-rendered property-listing application. Visitors can browse stays, search by location or keyword, compare prices and read reviews. Registered users can publish and manage their own listings, write reviews, and keep a persistent wishlist. It is a portfolio project for property discovery; it does not provide bookings or payments.
 
-The project is built with a production-minded Express architecture, MongoDB persistence, Passport.js authentication, Cloudinary media uploads, reusable EJS layouts, and deployment support for Render and Docker.
-
----
-
-## Highlights
-
-- Full-stack property listing and review platform
-- Secure signup, login, logout, and session handling
-- Create, update, and delete property listings
-- Cloudinary-powered image upload workflow
-- Review and rating system for listings
-- Wishlist feature with persistent saved listings
-- Admin dashboard protected by configured admin email
-- Responsive EJS and Bootstrap user interface
-- Docker and Render deployment support
-
----
-
-## Demo Preview
-
-<div align="center">
-
-![Homify App Preview](https://via.placeholder.com/1000x500?text=Homify+App+Preview)
-
-Replace this placeholder with a real screenshot of your deployed Homify homepage.
-
-</div>
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-| --- | --- |
-| Backend | Node.js, Express 5 |
-| Database | MongoDB, Mongoose |
-| Frontend | EJS, ejs-mate, Bootstrap |
-| Authentication | Passport.js, Passport Local Mongoose |
-| File Uploads | Multer, Cloudinary |
-| Sessions | express-session, connect-mongo |
-| Validation | Joi |
-| Security | Helmet, express-rate-limit |
-| Deployment | Render, Docker |
-
----
-
-## Live Usage
-
-1. Open the live app: [homify-mtkz.onrender.com](https://homify-mtkz.onrender.com/)
-2. Sign up or log in to your account.
-3. Browse available property listings.
-4. Create your own listing with images.
-5. Add reviews, ratings, and wishlist items.
-
----
+- **Live demo:** [homify-mtkz.onrender.com](https://homify-mtkz.onrender.com/) — the endpoint returned HTTP 503 during this repository check, so current availability is unconfirmed.
+- **Source:** [github.com/AmitGhugal123/Homify](https://github.com/AmitGhugal123/Homify)
 
 ## Features
 
-### Listings
+- Passport Local signup and login with MongoDB-backed sessions
+- Listing creation, editing, deletion, ownership checks, and optional image upload
+- Keyword search, nightly price filters, pagination, reviews, and ratings
+- Persistent account wishlist and browser `localStorage` wishlist for guests
+- Admin-only account overview
+- Responsive EJS/Bootstrap pages with saved light and dark themes
+- Joi form validation, CSRF protection, error pages, and a health endpoint
 
-- Browse all available properties
-- View detailed listing pages
-- Create new listings as an authenticated user
-- Edit and delete listings as the owner
-- Upload listing images to Cloudinary
+## Screenshots
 
-### Reviews
+Captured from the running application with isolated, synthetic listing data. The sample listing has no reviews or ratings.
 
-- Add reviews to property listings
-- Rate listings with star ratings
-- Delete reviews with ownership protection
-- Display listing feedback directly on detail pages
+| Homepage | Listings |
+| --- | --- |
+| ![Homify homepage](public/images/screenshots/home-desktop.jpg) | ![Property listings](public/images/screenshots/listings-desktop.jpg) |
 
-### Wishlist
+| Listing details | Login |
+| --- | --- |
+| ![Property details and empty review state](public/images/screenshots/listing-detail-desktop.jpg) | ![Login form](public/images/screenshots/login-desktop.jpg) |
 
-- Save favorite listings
-- Remove saved listings
-- Access wishlist items from a dedicated page
-- Persist wishlist selections for a smoother user experience
+![Homepage in dark theme](public/images/screenshots/home-dark-desktop.jpg)
 
-### Admin
+## Technology
 
-- Admin-only dashboard available at `/admin`
-- Displays username, email, role, and protected password status
-- Controlled through the `ADMIN_EMAIL` environment variable
+| Area | Technologies |
+| --- | --- |
+| Frontend | EJS, ejs-mate, Bootstrap 5, CSS, browser JavaScript |
+| Backend | Node.js 22, Express 5 |
+| Database | MongoDB, Mongoose |
+| Authentication | Passport Local, passport-local-mongoose, express-session, connect-mongo |
+| Image storage | Cloudinary, Multer |
+| Validation and security | Joi, Helmet, CSRF tokens, express-rate-limit |
+| Testing | Node.js built-in test runner; isolated MongoDB integration checks |
+| Deployment | Render configuration and Docker / Docker Compose |
 
----
+## Architecture
 
-## Installation
+Homify follows MVC. Express routes apply parsing, validation, and authorization before invoking controllers. Controllers use Mongoose models and render EJS pages or return JSON. Listing images are sent to Cloudinary after validation.
 
-### Prerequisites
+```mermaid
+flowchart LR
+    Browser --> Express
+    Express --> Routes
+    Routes --> Middleware
+    Middleware --> Controllers
+    Controllers --> Models
+    Models --> MongoDB
+    Controllers --> EJS
+    Controllers --> Cloudinary
+    EJS --> Browser
+```
 
-- Node.js 22.x
-- npm
-- MongoDB local instance or MongoDB Atlas database
-- Cloudinary account
+### Data model
 
-### Setup
+- **User:** account credentials/profile, admin flag, and an array of Listing references for the wishlist.
+- **Listing:** owner reference, listing details, image metadata, and an array of Review references.
+- **Review:** rating and comment, with references to its author and parent listing.
 
-```bash
+```mermaid
+erDiagram
+    USER ||--o{ LISTING : owns
+    USER ||--o{ REVIEW : writes
+    LISTING ||--o{ REVIEW : contains
+    USER }o--o{ LISTING : saves
+```
+
+The wishlist is stored on the User document; there is no separate wishlist collection.
+
+## Project structure
+
+```text
+controllers/                 Request handlers
+models/                      User, Listing, and Review schemas
+routes/                      Listing, review, user, and wishlist routes
+utils/                       Configuration, upload, search, and error helpers
+public/
+  css/                       Shared, page, shell, theme, and rating styles
+  js/                        Theme, forms, and wishlist interactions
+  images/screenshots/         Genuine local application screenshots
+views/                       EJS pages, layouts, partials, and legal pages
+tests/                       Unit and mocked workflow tests
+scripts/                     Optional isolated MongoDB integration check
+init/                        Explicitly guarded seed data and utility
+app.js                       Express setup and server startup
+middleware.js                Authentication, authorization, CSRF, and validation
+schema.js                    Joi schemas
+package.json                 Runtime metadata and npm scripts
+render.yaml                  Render service configuration
+Dockerfile                   Production container
+docker-compose.yml            Application and local MongoDB services
+```
+
+## Local setup
+
+Requirements: Node.js 22.x, npm, and a reachable MongoDB instance. Cloudinary credentials are needed to use image uploads.
+
+```powershell
 git clone https://github.com/AmitGhugal123/Homify.git
-cd Homify
-npm install
-cp .env.example .env
+Set-Location Homify
+npm ci
+Copy-Item .env.example .env
 ```
 
-Add your environment variables in `.env`:
+Set the values in `.env`, ensure MongoDB is reachable, then run either:
 
-```env
-MONGO_URL=your_mongodb_connection_string
-SESSION_SECRET=your_session_secret
-CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
-CLOUDINARY_KEY=your_cloudinary_api_key
-CLOUDINARY_SECRET=your_cloudinary_api_secret
-ADMIN_EMAIL=your_admin_email@example.com
-NODE_ENV=development
-PORT=8080
-```
-
-Start the app:
-
-```bash
+```powershell
 npm run dev
 ```
 
-Open the local server:
+or:
 
-```text
-http://localhost:8080
+```powershell
+npm start
 ```
 
----
+Open [http://localhost:8080](http://localhost:8080). Production starts with `npm start` and requires `NODE_ENV=production` plus the production environment variables below.
 
-## Available Scripts
+## Environment variables
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the app with Node watch mode |
-| `npm start` | Start the app normally |
-| `npm test` | Run the configured test script |
-
----
-
-## Project Structure
-
-```text
-Homify/
-|-- app.js
-|-- middleware.js
-|-- schema.js
-|-- controllers/
-|-- routes/
-|-- models/
-|-- views/
-|-- public/
-|-- utils/
-|-- init/
-|-- docs/
-|-- tests/
-|-- Dockerfile
-|-- docker-compose.yml
-|-- render.yaml
-`-- package.json
-```
-
----
-
-## Key Workflows
-
-### Creating a Listing
-
-```text
-Login -> New Listing -> Add details -> Upload image -> Submit -> Listing goes live
-```
-
-### Adding a Review
-
-```text
-Open listing -> Add rating and comment -> Submit review -> Listing feedback updates
-```
-
-### Saving to Wishlist
-
-```text
-Browse listings -> Click wishlist action -> Listing is saved -> Revisit from Wishlist
-```
-
----
-
-## API Overview
-
-### Listings
-
-| Method | Route | Purpose |
+| Variable | Required | Purpose |
 | --- | --- | --- |
-| `GET` | `/listings` | View all listings |
-| `GET` | `/listings/:id` | View listing details |
-| `POST` | `/listings` | Create a listing |
-| `PUT` | `/listings/:id` | Update a listing |
-| `DELETE` | `/listings/:id` | Delete a listing |
+| `MONGO_URL` | Production; recommended locally | MongoDB connection string. Development otherwise defaults to local `homify_dev`. |
+| `SESSION_SECRET` | Production | Unique random session secret, at least 32 characters. |
+| `CLOUDINARY_CLOUD_NAME` | Production | Cloudinary account name. |
+| `CLOUDINARY_KEY` | Production | Cloudinary API key. |
+| `CLOUDINARY_SECRET` | Production | Cloudinary API secret. |
+| `ADMIN_EMAIL` | Optional | Email allowlisted for admin access. |
+| `NODE_ENV` | Hosting configuration | Set to `production` in production. |
+| `PORT` | Optional | HTTP port; defaults to `8080`. |
+| `MONGO_ROOT_USERNAME`, `MONGO_ROOT_PASSWORD` | Docker Compose only | Credentials for the local Compose MongoDB service. |
 
-### Reviews
+The guarded seed utility additionally requires `SEED_EMPTY_DATABASE=true` and a valid existing user ID in `SEED_OWNER_ID`; it refuses production and a non-empty listings collection.
 
-| Method | Route | Purpose |
-| --- | --- | --- |
-| `POST` | `/listings/:id/reviews` | Add a review |
-| `DELETE` | `/listings/:id/reviews/:reviewId` | Delete a review |
+Use `.env.example` for variable names and safe placeholders. Never commit `.env` or real credentials. For Compose, set `MONGO_URL` to use the `mongo` service and the configured local database credentials.
 
-### Users
+## Routes
 
-| Method | Route | Purpose |
-| --- | --- | --- |
-| `POST` | `/signup` | Register a user |
-| `POST` | `/login` | Log in a user |
-| `GET` | `/logout` | Log out a user |
-| `GET` | `/admin` | View admin dashboard |
+| Method | Endpoint | Purpose | Access |
+| --- | --- | --- | --- |
+| `GET` | `/` | Homepage | Public |
+| `GET` | `/listings` | Search, filter, and browse listings | Public |
+| `GET` | `/listings/new` | Listing form | Signed in |
+| `POST` | `/listings` | Create a listing | Signed in |
+| `GET` | `/listings/:id` | Listing details and reviews | Public |
+| `GET` | `/listings/:id/edit` | Edit form | Listing owner |
+| `PUT` / `DELETE` | `/listings/:id` | Update or delete a listing | Listing owner |
+| `POST` | `/listings/:id/reviews` | Add a review | Signed in |
+| `DELETE` | `/listings/:id/reviews/:reviewId` | Delete a review | Review author |
+| `GET` / `POST` | `/signup`, `/login` | Register or authenticate | Public |
+| `POST` | `/logout` | End the current session | Signed in |
+| `GET` | `/wishlist` | View saved listings | Public; guest or signed in |
+| `POST` | `/wishlist/get-items` | Load guest/account wishlist | Public |
+| `POST` | `/wishlist/sync`, `/wishlist/add/:id`, `/wishlist/remove/:id` | Manage account wishlist | Signed in |
+| `GET` | `/admin` | Account overview | Admin |
+| `GET` | `/privacy`, `/terms` | Legal information | Public |
+| `GET` | `/health` | Service and database health | Public |
 
----
+## Security
+
+- Passport Local and passport-local-mongoose handle authentication and credential hashing; sessions are stored in MongoDB and use HTTP-only, same-site cookies with secure cookies in production.
+- CSRF tokens protect browser state changes; authentication routes are rate-limited.
+- Helmet sets security headers and a per-response Content Security Policy nonce.
+- Joi validates forms; multipart uploads are bounded and image signatures are checked before Cloudinary upload.
+- Listing and review mutations enforce authentication, ownership, and parent-record authorization.
+- Production configuration is validated before startup, and the server waits for MongoDB before listening.
+
+## Testing
+
+```powershell
+npm test
+```
+
+Runs the Node.js built-in test suite for validation, authorization, listing workflows, security middleware, search/pagination, seeding safety, and wishlist behavior.
+
+For MongoDB-backed integration tests, start a dedicated local MongoDB instance and use a loopback URL whose database name ends in `_test`:
+
+```powershell
+$env:TEST_MONGO_URL = "mongodb://127.0.0.1:27017/homify_test"
+npm run test:integration
+```
+
+The integration suite mocks Cloudinary and only removes the records and sessions it creates. Never use a production database for tests.
 
 ## Deployment
 
-Homify is deployed on Render:
-
-[https://homify-mtkz.onrender.com/](https://homify-mtkz.onrender.com/)
-
-Docker support is also included:
-
-```bash
-docker-compose up --build
-```
-
-For more deployment notes, see [docs/core/DEPLOYMENT.md](docs/core/DEPLOYMENT.md).
-
----
-
-## Documentation
-
-- [Architecture Guide](docs/core/ARCHITECTURE_GUIDE.md)
-- [Complete Summary](docs/core/COMPLETE_SUMMARY.md)
-- [Deployment Guide](docs/core/DEPLOYMENT.md)
-- [Quick Test Guide](docs/core/QUICK_TEST_GUIDE.md)
-- [Production Checklist](docs/core/PRODUCTION_CHECKLIST.md)
-
----
+`render.yaml` configures `npm ci`, `npm start`, and `/health` for Render. The repository also includes a Dockerfile and Docker Compose configuration. The application was smoke-tested locally, but a Docker build/run and live Render deployment were not verified during this cleanup. The supplied demo URL returned HTTP 503 when checked.
 
 ## Author
 
 **Amit Ghugal**
 
-- GitHub: [@AmitGhugal123](https://github.com/AmitGhugal123)
-- Project: [Homify](https://github.com/AmitGhugal123/Homify)
-- Live Demo: [homify-mtkz.onrender.com](https://homify-mtkz.onrender.com/)
+B.Tech in Computer Science and Engineering
 
----
+K.D.K. College of Engineering, Nagpur
+
+[GitHub](https://github.com/AmitGhugal123)
 
 ## License
 
-This project is licensed under the **ISC License**.
-
----
-
-<div align="center">
-
-If you like this project, consider giving it a star on GitHub.
-
-**Built with Node.js, Express, MongoDB, EJS, and Cloudinary.**
-
-</div>
+ISC, as declared in `package.json`.

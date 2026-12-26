@@ -29,7 +29,7 @@
       <% if (process.env.NODE_ENV !== "production") { %>
         <div class="text-start panel-card">
           <div class="fw-bold mb-2">Development details</div>
-          <pre class="mb-0 small" style="overflow:auto;"><%= JSON.stringify(err, null, 2) %></pre>
+          <pre class="mb-0 small error-details"><%= JSON.stringify(err, null, 2) %></pre>
         </div>
       <% } %>
     </article>

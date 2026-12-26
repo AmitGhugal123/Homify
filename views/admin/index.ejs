@@ -10,7 +10,7 @@
         Admin access
       </div>
       <h1 class="section-title text-white mb-2">User accounts overview</h1>
-      <p class="mb-0 text-white-50">This page is restricted to admin users only. Passwords are never displayed because they are hashed and not recoverable.</p>
+      <p class="mb-0 text-white-50">Review registered accounts and their assigned roles.</p>
     </div>
   </div>
 </section>
@@ -42,7 +42,6 @@
                 <th scope="col">Name</th>
                 <th scope="col">Email</th>
                 <th scope="col">Role</th>
-                <th scope="col">Password</th>
               </tr>
             </thead>
             <tbody>
@@ -56,10 +55,6 @@
                     <% } else { %>
                       <span class="badge text-bg-secondary">User</span>
                     <% } %>
-                  </td>
-                  <td>
-                    <span class="text-soft">Hidden</span>
-                    <small class="d-block text-soft">Passwords are hashed and not viewable.</small>
                   </td>
                 </tr>
               <% }) %>
